@@ -172,17 +172,9 @@ async function searchAni(q, type) {
   const d = await anilist(`query($q:String,$t:MediaType){Page(perPage:20){media(search:$q,type:$t,isAdult:false){${ANI}}}}`, { q, t: type === 'manga' ? 'MANGA' : 'ANIME' });
   return d.Page.media.map(m => fromAni(m, type));
 }
-async function filmsApple(q) {
-  const d = await getJSON(`https://itunes.apple.com/search?media=movie&entity=movie&country=FR&limit=20&term=${encodeURIComponent(q)}`);
-  return d.results.filter(m => m.trackId).map(m => ({ id: 'itunes-' + m.trackId, type: 'film', title: m.trackName, year: (m.releaseDate || '').slice(0, 4), poster: https(m.artworkUrl100).replace('100x100', '300x300') }));
-}
-async function filmsCinemeta(q) {
+async function searchFilms(q) {
   const d = await getJSON(`https://v3-cinemeta.strem.io/catalog/movie/top/search=${encodeURIComponent(q)}.json`);
   return (d.metas || []).slice(0, 20).map(m => ({ id: 'imdb-' + m.id, type: 'film', title: m.name, year: String(m.releaseInfo || '').slice(0, 4), poster: https(m.poster) }));
-}
-async function searchFilms(q) {
-  try { const r = await filmsApple(q); if (r.length) return r; } catch { /* on tente l'autre catalogue */ }
-  return filmsCinemeta(q);
 }
 async function refresh() {
   const old = Date.now() - 864e5;
@@ -252,7 +244,7 @@ function settings() {
   show(`${top_('Sauvegarde')}<p>Ta liste est enregistrée uniquement sur cet appareil. Garde une copie de temps en temps pour ne jamais la perdre.</p>
     <button class="btn main" data-act="export">Enregistrer une copie</button><button class="btn" data-act="import">Restaurer une copie</button>
     <p class="sub" style="margin-top:14px">Restaurer ajoute les titres de la copie à ta liste. Si un titre existe des deux côtés, la version la plus récente est gardée.</p>
-    <p class="sub" style="margin-top:28px">Catalogues : TVmaze, AniList, Apple et Cinemeta.</p>`);
+    <p class="sub" style="margin-top:28px">Catalogues : TVmaze, AniList et Cinemeta.</p>`);
 }
 async function exportFile() {
   const f = new File([JSON.stringify(items, null, 1)], `ou-jen-suis-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
