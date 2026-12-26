@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Où j'en suis</title>
+<meta name="theme-color" content="#14231f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Où j'en suis">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#14231f;--panel:#1e312b;--raise:#2a4139;--line:#38524a;--text:#f3f1e7;--soft:#a9bdb4;--go:#ffc94d;--on-go:#2a1f00;--bad:#ff9b85;color-scheme:dark}
+html{background:var(--bg)}
+body{font:16px/1.4 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:28px;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.2;text-wrap:balance}
+.icon{width:44px;height:44px;border-radius:50%;background:var(--panel);font-size:20px;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{min-height:42px;border-radius:11px;color:var(--soft);font-weight:600}
+.tabs [aria-pressed=true]{background:var(--raise);color:var(--text)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}
+.chips button{min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:20px;white-space:nowrap;color:var(--soft)}
+.chips [aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.open{display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-align:left}
+.poster{width:58px;height:84px;border-radius:7px;background:var(--raise);object-fit:cover;flex:none;display:grid;place-items:center;font-size:25px;font-weight:700;color:var(--soft)}
+.info{min-width:0;flex:1}
+.name{font-weight:650;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{color:var(--soft);font-size:14px}
+.next{color:var(--go);font-weight:600;font-size:15px}
+.bar{height:4px;border-radius:2px;background:var(--raise);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--go)}
+.tick{min-width:54px;height:54px;padding:0 12px;border-radius:27px;background:var(--go);color:var(--on-go);font-weight:700;flex:none}
+.tick:active{transform:scale(.94)}
+.empty{text-align:center;padding:52px 20px;color:var(--soft)}
+.empty h2{color:var(--text);margin-bottom:8px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));min-height:56px;padding:0 28px;border-radius:28px;background:var(--go);color:var(--on-go);font-weight:700;font-size:17px;box-shadow:0 6px 24px #0008;white-space:nowrap}
+dialog{border:0;color:var(--text);background:var(--bg);width:100%;max-width:720px;height:100dvh;max-height:none;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));overflow-y:auto}
+dialog::backdrop{background:#0009}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.field{width:100%;min-height:50px;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:11px 14px}
+textarea.field{min-height:84px;resize:vertical}
+label{display:block;font-weight:600;margin:18px 0 7px}
+.btn{width:100%;min-height:50px;border-radius:14px;background:var(--panel);font-weight:600;margin-top:10px;padding:8px 14px}
+.btn.main{background:var(--go);color:var(--on-go)}
+.btn.bad{color:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.seg button{min-height:46px;border-radius:12px;background:var(--panel);color:var(--soft);font-weight:600}
+.seg [aria-pressed=true]{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 2px var(--go)}
+.hero{display:flex;gap:16px;align-items:center}
+.hero .poster{width:96px;height:140px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:10px}
+.eps button{height:44px;border-radius:10px;background:var(--panel);color:var(--soft)}
+.eps .seen{background:var(--go);color:var(--on-go);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{margin-top:8px}
+.stars{display:flex}
+.stars button{width:46px;height:46px;font-size:29px;color:var(--line)}
+.stars .on{color:var(--go)}
+.msg{color:var(--soft);padding:18px 0}
+#toast{position:fixed;inset:auto auto calc(88px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);margin:0;border:0;color:var(--bg);background:var(--text);border-radius:14px;padding:6px 8px 6px 16px;width:max-content;max-width:calc(100vw - 32px)}
+#toast button{min-height:40px;padding:0 10px;font-weight:700;text-decoration:underline}
+</style>
+</head>
+<body>
+<header><h1>Où j'en suis</h1><button class="icon" data-act="settings" aria-label="Sauvegarde et réglages">⚙︎</button></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="chips" id="chips"></div>
+<main id="list"></main>
+<button class="fab" data-act="add">+ Ajouter un titre</button>
+<dialog id="dlg"></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
